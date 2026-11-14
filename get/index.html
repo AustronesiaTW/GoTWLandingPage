@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Get GoTW: Taiwan train and high-speed rail schedules, live bus arrivals, and MRT maps. Free on iOS and Android.">
+
+    <title>GoTW - Taiwan Transportation App</title>
+
+    <!-- Open Graph / Twitter Card: used for chat link previews -->
+    <meta property="og:title" content="GoTW - Taiwan Transportation App">
+    <meta property="og:description" content="Taiwan train, high-speed rail, bus, and metro info at your fingertips. Free app for iOS & Android.">
+    <meta property="og:image" content="https://www.austronesia.tw/img/demo-screen-1.png">
+    <meta property="og:url" content="https://www.austronesia.tw/get">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="GoTW">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GoTW - Taiwan Transportation App">
+    <meta name="twitter:description" content="Taiwan train, high-speed rail, bus, and metro info at your fingertips.">
+    <meta name="twitter:image" content="https://www.austronesia.tw/img/demo-screen-1.png">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: 'Muli', 'Helvetica', 'Arial', sans-serif;
+            color: #fff;
+            background: linear-gradient(to left, #7b4397, #dc2430);
+        }
+        main { padding: 24px 16px; }
+        h1 { font-weight: 200; letter-spacing: 1px; margin: 0 0 24px; }
+        p { margin: 0 0 24px; }
+        a { color: #fff; }
+        /* Same badge sizing as section.download in css/new-age.css */
+        .badges .badge-link { display: block; margin-bottom: 25px; }
+        .badges .badge-link:last-child { margin-bottom: 0; }
+        .badges .badge-link img { height: 60px; }
+        @media (min-width: 768px) {
+            .badges .badge-link { display: inline-block; margin-bottom: 0; }
+        }
+    </style>
+
+    <script id="gotw-get-redirect">
+    (function(global) {
+        'use strict';
+
+        // Cross-project contract: these values are hard-coded in released App builds.
+        // Never rename or remove; add new values (e.g. 'bus') here before the App uses them.
+        var CAMPAIGNS = ['tra', 'thsr'];
+
+        var APP_STORE_URL = 'https://apps.apple.com/tw/app/id6796952580';
+        var PLAY_STORE_BASE = 'https://play.google.com/store/apps/details?id=com.austronesiatw.gotw';
+        var HOME_URL = '/';
+
+        function detectPlatform(userAgent, maxTouchPoints) {
+            var ua = String(userAgent || '');
+            if (/iPhone|iPad|iPod/.test(ua)) {
+                return 'ios';
+            }
+            // iPadOS 13+ reports a Mac UA by default; real Macs have no multi-touch.
+            if (/Macintosh/.test(ua) && Number(maxTouchPoints) > 1) {
+                return 'ios';
+            }
+            if (/Android/.test(ua)) {
+                return 'android';
+            }
+            return 'other';
+        }
+
+        function readCampaign(search) {
+            var match = /(?:^|[?&])c=([^&#]*)/.exec(String(search || ''));
+            var value = match ? match[1] : '';
+            return CAMPAIGNS.indexOf(value) !== -1 ? value : 'unknown';
+        }
+
+        function resolveTarget(userAgent, maxTouchPoints, search) {
+            var platform = detectPlatform(userAgent, maxTouchPoints);
+            if (platform === 'ios') {
+                return APP_STORE_URL;
+            }
+            if (platform === 'android') {
+                var referrer = 'utm_source=share&utm_medium=share_text&utm_campaign=' + readCampaign(search);
+                return PLAY_STORE_BASE + '&referrer=' + encodeURIComponent(referrer);
+            }
+            return HOME_URL;
+        }
+
+        global.GoTWGet = {
+            CAMPAIGNS: CAMPAIGNS,
+            detectPlatform: detectPlatform,
+            readCampaign: readCampaign,
+            resolveTarget: resolveTarget
+        };
+
+        var nav = global.navigator || {};
+        global.location.replace(resolveTarget(nav.userAgent, nav.maxTouchPoints, global.location.search));
+    })(window);
+    </script>
+</head>
+
+<body>
+    <main>
+        <h1>GoTW</h1>
+        <noscript>
+            <p>Download GoTW for free:</p>
+            <div class="badges">
+                <a class="badge-link" href="https://play.google.com/store/apps/details?id=com.austronesiatw.gotw"><img src="/img/google-play-badge.svg" alt="Get it on Google Play"></a>
+                <a class="badge-link" href="https://apps.apple.com/app/id6796952580"><img src="/img/app-store-badge.svg" alt="Download on the App Store"></a>
+            </div>
+        </noscript>
+        <p class="js-only"><a href="/">Opening GoTW&hellip;</a></p>
+        <noscript><style>.js-only { display: none; }</style></noscript>
+    </main>
+</body>
+
+</html>
