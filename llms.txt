@@ -1,0 +1,25 @@
+# GoTW
+
+> GoTW is a free Taiwan transportation app with train and high-speed rail schedules, live bus arrivals, nearby stops, MRT maps, and route information, available on iOS and Android.
+
+GoTW (Guide of Taiwan) is a Taiwan transportation app by Austronesia TW. It provides TRA (Taiwan Railway) and THSR (high-speed rail) schedules, real-time bus arrival times, nearby stops, MRT maps, and route information. The app is free on iOS and Android.
+
+The app interface is available in English (en), Traditional Chinese (zh-TW), Indonesian (id), Vietnamese (vi), Korean (ko), Thai (th), and Tagalog (tl).
+
+## 繁體中文
+
+GoTW 是由 Austronesia TW 提供的台灣交通 App，提供台鐵與高鐵時刻表、即時公車到站、附近站牌、捷運路線圖與路線資訊，並支援全台灣的公車動態。App 另有問路功能，可以幫助您詢問路線。可在 iOS 與 Android 免費下載使用。
+
+## Download
+- [Google Play](https://play.google.com/store/apps/details?id=com.austronesiatw.gotw): Android
+- [App Store](https://apps.apple.com/app/id6796952580): iOS
+
+## Pages
+- [Home](https://www.austronesia.tw/): landing page
+- [Home (Markdown)](https://www.austronesia.tw/index.md): plain-text version of the landing page
+- [Privacy Policy](https://www.austronesia.tw/privacy.html)
+- [Terms of Service](https://www.austronesia.tw/term-of-service.html)
+
+## Contact
+- Email: gotw@austronesia.tw
+- Facebook: https://zh-tw.facebook.com/GuideofTW/
