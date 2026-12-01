@@ -16,6 +16,12 @@ GoTW 是由 Austronesia TW 提供的台灣交通 App，提供台鐵與高鐵時�
 
 ## Pages
 - [Home](https://www.austronesia.tw/): landing page
+- [Home (繁體中文)](https://www.austronesia.tw/zh-tw/)
+- [Home (Bahasa Indonesia)](https://www.austronesia.tw/id/)
+- [Home (Tiếng Việt)](https://www.austronesia.tw/vi/)
+- [Home (한국어)](https://www.austronesia.tw/ko/)
+- [Home (ไทย)](https://www.austronesia.tw/th/)
+- [Home (Tagalog)](https://www.austronesia.tw/tl/)
 - [Home (Markdown)](https://www.austronesia.tw/index.md): plain-text version of the landing page
 - [Privacy Policy](https://www.austronesia.tw/privacy.html)
 - [Terms of Service](https://www.austronesia.tw/term-of-service.html)

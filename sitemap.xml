@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
         <loc>https://www.austronesia.tw/</loc>
-        <lastmod>2026-09-11</lastmod>
+        <lastmod>2026-12-01</lastmod>
     </url>
     <url>
         <loc>https://www.austronesia.tw/privacy.html</loc>
@@ -15,5 +15,29 @@
     <url>
         <loc>https://www.austronesia.tw/facebook-data-deletion.html</loc>
         <lastmod>2025-11-06</lastmod>
+    </url>
+    <url>
+        <loc>https://www.austronesia.tw/zh-tw/</loc>
+        <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.austronesia.tw/id/</loc>
+        <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.austronesia.tw/vi/</loc>
+        <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.austronesia.tw/ko/</loc>
+        <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.austronesia.tw/th/</loc>
+        <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+        <loc>https://www.austronesia.tw/tl/</loc>
+        <lastmod>2026-12-01</lastmod>
     </url>
 </urlset>

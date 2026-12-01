@@ -63,7 +63,11 @@ The site implements lightweight internationalization with automatic language det
 2. Normalizes language codes (e.g., zh-CN → zh-TW, vi-VN → vi, ko-KR → ko, fil-PH → tl)
 3. Finds all elements with `data-msg` attributes
 4. Updates their text content with corresponding translations and a safe newline renderer
-5. Updates only `document.documentElement.lang` with the selected formal locale
+5. Updates `document.documentElement.lang`, the page title, and `og:locale` with the selected locale
+
+**Static locale home pages**: `/zh-tw/`, `/id/`, `/vi/`, `/ko/`, `/th/`, and `/tl/` contain translated HTML and metadata without loading `js/i18n.js`. All seven home pages declare reciprocal hreflang links and footer language links. The root keeps browser language detection without redirects. Only the English root links `/index.md`.
+
+**Maintenance requirement**: 改翻譯或版面時，必須同步修改 7 個 HTML 檔，並跑 `node tests/locale-pages.test.js`。 Keep `data-msg` text and titles aligned with `js/i18n.js`; manually maintain translated descriptions, root-relative assets, canonical URLs, and Open Graph locales.
 
 **Only used on**: `index.html` (main landing page)
 **Static content**: privacy.html, term-of-service.html, facebook-data-deletion.html use hardcoded text
@@ -74,11 +78,16 @@ The site implements lightweight internationalization with automatic language det
 1. Add new language object to the `translations` constant in `js/i18n.js`
 2. Add formal locale and alias rules to the allowlist-based normalization logic if needed
 3. Ensure all message keys are defined (msg_download, msg_features, etc.)
-4. Run `node tests/i18n.test.js`
+4. Add `PAGE_METADATA` (title, ogLocale) for the new locale in `js/i18n.js`
+5. Create `<locale-lowercase>/index.html` from an existing static locale page, with translated text and metadata
+6. Add the new hreflang link, `og:locale:alternate`, and footer language link to **all** home pages; add the URL to `sitemap.xml` and `llms.txt`; add the locale to `tests/locale-pages.test.js`
+7. Run `node tests/i18n.test.js` and `node tests/locale-pages.test.js`
 
 ### File Structure
 
 - `index.html` - Main landing page with sections: header, download, features, contact (uses i18n)
+- `zh-tw/index.html`, `id/index.html`, `vi/index.html`, `ko/index.html`, `th/index.html`, `tl/index.html` - Static localized home pages (no dynamic i18n)
+- `tests/locale-pages.test.js` - Translation, layout, metadata, language navigation, resource, and discovery checks
 - `privacy.html` - Privacy policy page (static Chinese content)
 - `term-of-service.html` - Terms of Service page (static Chinese content)
 - `facebook-data-deletion.html` - Facebook data deletion instructions (static bilingual content)
